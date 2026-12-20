@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Correo aéreo — sistema visual
+   Papel de postal, bordes de sobre por avión, estampillas, matasellos.
+   ========================================================================== */
+
+:root {
+  --paper: #f4eadb;
+  --paper-2: #ebdcc4;
+  --card: #fffaf1;
+  --kraft: #c9a877;
+  --kraft-deep: #a8834f;
+  --ink: #1c2742;
+  --ink-soft: #4b5571;
+  --celeste: #6cace4;
+  --celeste-2: #cfe4f6;
+  --sol: #f5b321;
+  --sello: #d2452f;
+  --yerba: #4f7d2c;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-kraft: var(--kraft);
+  --color-kraft-deep: var(--kraft-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-celeste: var(--celeste);
+  --color-celeste-2: var(--celeste-2);
+  --color-sol: var(--sol);
+  --color-sello: var(--sello);
+  --color-yerba: var(--yerba);
+  --font-display: var(--font-shrikhand);
+  --font-sans: var(--font-instrument);
+  --font-mono: var(--font-martian);
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Grano de papel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.15 0 0 0 0 0.26 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--sol);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.font-display {
+  font-family: var(--font-shrikhand), serif;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.label-mono {
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Borde de sobre por avión */
+.airmail {
+  --stripe: 14px;
+  border: 7px solid transparent;
+  border-image: repeating-linear-gradient(
+      -45deg,
+      var(--sello) 0 var(--stripe),
+      var(--card) var(--stripe) calc(var(--stripe) * 2),
+      var(--celeste) calc(var(--stripe) * 2) calc(var(--stripe) * 3),
+      var(--card) calc(var(--stripe) * 3) calc(var(--stripe) * 4)
+    )
+    7;
+}
+
+.airmail-band {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--sello) 0 14px,
+    var(--card) 14px 28px,
+    var(--celeste) 28px 42px,
+    var(--card) 42px 56px
+  );
+}
+
+/* Estampilla con troquel */
+.stamp {
+  --r: 6px;
+  padding: calc(var(--r) * 1.6);
+  background: var(--card);
+  -webkit-mask:
+    radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(var(--r) * -1) calc(var(--r) * -1) / calc(var(--r) * 2) calc(var(--r) * 2) round,
+    linear-gradient(#000 0 0) content-box;
+  mask:
+    radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(var(--r) * -1) calc(var(--r) * -1) / calc(var(--r) * 2) calc(var(--r) * 2) round,
+    linear-gradient(#000 0 0) content-box;
+  filter: drop-shadow(0 6px 10px rgb(28 39 66 / 0.18));
+}
+
+/* Tarjeta tipo etiqueta de envío */
+.label-card {
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 0 rgb(28 39 66 / 0.06),
+    0 10px 24px -14px rgb(28 39 66 / 0.35);
+  position: relative;
+}
+.label-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dashed rgb(28 39 66 / 0.16);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* Botón "sticker" con sombra dura */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 1rem;
+  background: var(--sol);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.2s;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.btn-ink {
+  background: var(--ink);
+  color: var(--card);
+}
+.btn-celeste {
+  background: var(--celeste);
+}
+.btn-sello {
+  background: var(--sello);
+  color: var(--card);
+}
+.btn-yerba {
+  background: var(--yerba);
+  color: var(--card);
+}
+.btn-whatsapp {
+  background: #25d366;
+  color: var(--ink);
+}
+.btn-ghost {
+  background: var(--card);
+}
+
+.field {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 12px;
+  border: 2px solid rgb(28 39 66 / 0.25);
+  background: var(--card);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  color: var(--ink);
+  transition: border-color 0.15s;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px var(--celeste-2);
+}
+.field::placeholder {
+  color: rgb(75 85 113 / 0.6);
+}
+
+/* Líneas de "matasellos" onduladas */
+.cancel-lines {
+  background-image: repeating-radial-gradient(circle at 0 50%, transparent 0 9px, rgb(210 69 47 / 0.55) 9px 11px, transparent 11px 18px);
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+.anim-wiggle { animation: wiggle 2.6s ease-in-out infinite; }
+.anim-float { animation: float-y 3s ease-in-out infinite; }
+.anim-shake { animation: shake 0.45s ease-in-out; }
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+/* Leaflet: marcadores sin fondo */
+.leaflet-container {
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  background: var(--celeste-2);
+}
+.tiles-postal {
+  filter: sepia(0.38) saturate(0.8) hue-rotate(-8deg) brightness(1.03) contrast(0.92);
+}
+.marker-clean {
+  background: transparent !important;
+  border: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

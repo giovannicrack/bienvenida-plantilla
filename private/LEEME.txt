@@ -1,0 +1,2 @@
+Acá va la foto de la homenajeada: homenajeada.jpg (JPG, idealmente recortada 4:5).
+No va en /public a propósito: la sirve /api/foto sólo a invitados aprobados.

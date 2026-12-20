@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe4f6"/>
+      <stop offset="1" stop-color="#6cace4"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="480" fill="url(#sky)"/>
+  <circle cx="300" cy="110" r="46" fill="#f5b321"/>
+  <g fill="#f5b321" opacity=".9">
+    <path d="M300 40l6 22h-12zM300 180l-6-22h12zM230 110l22-6v12zM370 110l-22 6v-12z"/>
+  </g>
+  <path d="M0 360c60-30 120-30 200 0s140 30 200 0v120H0z" fill="#4f7d2c" opacity=".55"/>
+  <circle cx="200" cy="250" r="64" fill="#1c2742" opacity=".88"/>
+  <path d="M90 480c10-90 60-140 110-140s100 50 110 140z" fill="#1c2742" opacity=".88"/>
+  <text x="200" y="455" text-anchor="middle" font-family="ui-monospace,monospace" font-size="17" letter-spacing="3" fill="#fffaf1">FOTO PRÓXIMAMENTE</text>
+</svg>
